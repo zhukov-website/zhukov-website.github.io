@@ -194,28 +194,21 @@
         tg.expand();
     }
 
-    // Твои 4 сервера с фото (собираются автоматически без обрезки)
     const servers = [
         {
-            type: "proxy",
             server: "storagexx.space",
             port: "443",
             secret: "7iS2FVaj7Em8DHpafoUlcChzdG9yYWdleHguc3BhY2U"
         },
         {
-            type: "proxy",
             server: "kavipo59.tidelark.cc",
             port: "443",
             secret: "ee9267d78681726d5ff1bf826b750ba4ba6b617669706f35392e746964656c61726b2e6363"
-        },
+        }
     ];
 
     function buildUrl(item) {
-        const domain = "https://" + "t.me/";
-        if (item.type === "proxy") {
-            return `${domain}proxy?server=${item.server}&port=${item.port}&secret=${item.secret}`;
-        }
-        return `${domain}webproxy?server=${item.server}&secret=${item.secret}`;
+        return `tg://proxy?server=${item.server}&port=${item.port}&secret=${item.secret}`;
     }
 
     const btn = document.getElementById('connectBtn');
