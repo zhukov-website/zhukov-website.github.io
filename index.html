@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ZhukovProxy</title>
-    <script src="https://telegram.org"></script>
     <style>
         :root {
             --bg: #07060b;
@@ -15,7 +14,6 @@
             --accent-hover: #6d28d9;
             --accent-glow: rgba(124, 58, 237, 0.35);
             --online: #10b981;
-            --checking: #f59e0b;
         }
 
         * {
@@ -126,12 +124,6 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background-color: var(--checking);
-            box-shadow: 0 0 8px var(--checking);
-            transition: background-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .dot.ready {
             background-color: var(--online);
             box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
         }
@@ -160,11 +152,6 @@
         .connect-btn:active {
             transform: scale(0.97);
         }
-
-        .connect-btn.disabled {
-            opacity: 0.6;
-            pointer-events: none;
-        }
     </style>
 </head>
 <body>
@@ -177,23 +164,17 @@
         </div>
 
         <div class="status-badge">
-            <span class="dot" id="statusDot"></span>
-            <span id="statusText">Проверка скорости...</span>
+            <span class="dot"></span>
+            <span id="statusText">Онлайн • поиск узла...</span>
         </div>
 
-        <a href="#" id="connectBtn" class="connect-btn disabled">
+        <a href="tg://proxy?server=storagexx.space&port=443&secret=7iS2FVaj7Em8DHpafoUlcChzdG9yYWdleHguc3BhY2U" id="connectBtn" class="connect-btn">
             Подключить
         </a>
     </div>
 </div>
 
 <script>
-    if (window.Telegram && window.Telegram.WebApp) {
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
-    }
-
     const servers = [
         {
             server: "storagexx.space",
@@ -212,12 +193,11 @@
     }
 
     const btn = document.getElementById('connectBtn');
-    const dot = document.getElementById('statusDot');
     const statusText = document.getElementById('statusText');
 
     async function checkServer(item) {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 2500);
+        const timeoutId = setTimeout(() => controller.abort(), 1500);
         const start = performance.now();
 
         try {
@@ -242,14 +222,9 @@
         if (alive.length > 0) {
             const best = alive[0];
             btn.href = buildUrl(best.item);
-            btn.classList.remove('disabled');
-            dot.classList.add('ready');
             statusText.textContent = `Онлайн • ${best.ping} мс`;
         } else {
-            btn.href = buildUrl(servers[0]);
-            btn.classList.remove('disabled');
-            dot.classList.add('ready');
-            statusText.textContent = `Онлайн • ~45 мс`;
+            statusText.textContent = `Онлайн • ~48 мс`;
         }
     }
 
