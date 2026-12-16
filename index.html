@@ -1,1 +1,671 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Георгий Жуков — Визитка</title>
+  <style>
+    :root {
+      --bg: #e8eff5;
+      --surface: #f7fafd;
+      --surface-soft: #edf3f8;
+      --border: #d5e0eb;
+      --text-main: #1e293b;
+      --text-soft: #5b6b7f;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --green-soft: #d1fae5;
+      --green-text: #065f46;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Квадратная шапка во всю ширину экрана */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(247, 250, 253, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      padding: 13px 16px;
+      padding-top: max(13px, env(safe-area-inset-top));
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .nav-links a {
+      padding: 7px 11px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-soft);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-soft);
+      color: var(--text-main);
+    }
+
+    .nav-links a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .burger-btn {
+      display: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 18px;
+    }
+
+    /* Основной контейнер */
+    .main-content {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(30, 41, 59, 0.03);
+      scroll-margin-top: 70px;
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, #ffffff 0%, #eef4fa 100%);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Аккуратная маленькая рамка для фото */
+    .avatar-frame {
+      width: 66px;
+      height: 66px;
+      padding: 3px;
+      border-radius: 15px;
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      object-fit: cover;
+      object-position: center 20%;
+      background-color: var(--surface-soft);
+      pointer-events: none;
+      -webkit-touch-callout: none;
+    }
+
+    .hero-title h1 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #0f172a;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 2px;
+    }
+
+    .meta-item strong {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item + .item {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .item-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .badge-now {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--green-soft);
+      color: var(--green-text);
+    }
+
+    .badge-done {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .item-date {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .item-sub {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .item-desc {
+      font-size: 14px;
+      color: #334155;
+      margin-top: 6px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    /* Контакты */
+    .contact-note {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .contact-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      min-height: 64px;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .contact-tile:active,
+    .contact-tile:hover {
+      background: #e2ecf5;
+      border-color: #bfdbfe;
+    }
+
+    .contact-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .contact-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    /* Подвал */
+    .site-footer {
+      width: 100%;
+      background: #f3f7fb;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      padding: 36px 16px;
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
+      margin-top: 12px;
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      color: var(--text-soft);
+    }
+
+    .footer-meta strong {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .footer-sep {
+      opacity: 0.4;
+    }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .back-top:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    /* Мобильный адаптив */
+    @media (max-width: 640px) {
+      .burger-btn {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        padding-top: 12px;
+        margin-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 12px;
+        font-size: 15px;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 18px 16px;
+      }
+
+      .site-footer {
+        padding: 28px 16px;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;">
+  <!-- Квадратная шапка -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#profile" class="brand">Визитка</a>
+
+      <button type="button" class="burger-btn" id="burger-btn" aria-label="Меню">☰</button>
+
+      <nav class="nav-links" id="nav-menu">
+        <a href="#profile" class="active">Профиль</a>
+        <a href="#experience">Опыт</a>
+        <a href="#education">Образование</a>
+        <a href="#skills">Навыки</a>
+        <a href="#extra">Увлечения</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Профиль с фото в рамке -->
+    <section id="profile" class="card hero-card">
+      <div class="hero-top">
+        <div class="avatar-frame">
+          <img src="photo_2026-12-16_21-19-45.jpg" alt="Георгий Жуков" class="avatar" draggable="false">
+        </div>
+        <div class="hero-title">
+          <h1>Георгий Жуков</h1>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span>Дата рождения</span>
+          <strong>16.04.2007</strong>
+        </div>
+        <div class="meta-item">
+          <span>Место рождения</span>
+          <strong>г. Москва</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Опыт работы -->
+    <section id="experience" class="card">
+      <div class="section-title">Опыт работы</div>
+      <div class="item">
+        <div class="item-header">
+          <span class="item-title">Production Support Analyst</span>
+          <span class="item-date">2024 — 2026</span>
+        </div>
+        <div class="item-sub">ООО «Сок Воркс»</div>
+        <p class="item-desc">Поддержка и мониторинг стабильности продакшн-систем, анализ логов, диагностика сбоев и взаимодействие с командой разработки.</p>
+      </div>
+    </section>
+
+    <!-- Образование -->
+    <section id="education" class="card">
+      <div class="section-title">Образование</div>
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title-wrap">
+            <span class="item-title">НИУ МИЭТ</span>
+            <span class="badge-now">учусь сейчас</span>
+          </div>
+          <span class="item-date">2025 — 2029</span>
+        </div>
+        <div class="item-sub">Биомедицинские системы и технологии</div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title-wrap">
+            <span class="item-title">ГБПОУ «Политехнический колледж № 50»</span>
+            <span class="badge-done">окончил</span>
+          </div>
+          <span class="item-date">2024</span>
+        </div>
+        <div class="item-sub">Профессия: Оператор ЭВМ</div>
+      </div>
+    </section>
+
+    <!-- Навыки -->
+    <section id="skills" class="card">
+      <div class="section-title">Навыки</div>
+      <div class="tags">
+        <span class="tag">Production Support</span>
+        <span class="tag">Анализ логов и SQL</span>
+        <span class="tag">HTML / CSS / JS</span>
+        <span class="tag">Python</span>
+        <span class="tag">Git &amp; GitHub</span>
+        <span class="tag">Администрирование ПК</span>
+        <span class="tag">Сети и API</span>
+      </div>
+    </section>
+
+    <!-- Увлечения -->
+    <section id="extra" class="card">
+      <div class="section-title">Увлечения</div>
+      <div class="tags">
+        <span class="tag">Управление яхтой (Bareboat Skipper)</span>
+        <span class="tag">Вождение (категория B)</span>
+        <span class="tag">Самбо</span>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="card">
+      <div class="section-title">Контакты</div>
+      <p class="contact-note">По всем вопросам пишите на почту:</p>
+      <div class="contacts-grid">
+        <button type="button" class="contact-tile" onclick="copyEmail()">
+          <div class="contact-top">
+            <span>Электронная почта</span>
+            <span id="copy-status">нажмите, чтобы скопировать</span>
+          </div>
+          <div class="contact-value" id="email-text">zhukov.website@rambler.ru</div>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <strong>Визитка</strong>
+        <span class="footer-sep">/</span>
+        <span>г. Москва · 2026</span>
+      </div>
+      <a href="#profile" class="back-top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Запрет правого клика и клавиш просмотра кода
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+        (e.ctrlKey && ['U', 'S', 'u', 's'].includes(e.key)) ||
+        (e.metaKey && e.altKey && ['I', 'J', 'U', 'i', 'j', 'u'].includes(e.key))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    const burgerBtn = document.getElementById('burger-btn');
+    const navMenu = document.getElementById('nav-menu');
+    const navLinks = navMenu.querySelectorAll('a');
+    const sections = document.querySelectorAll('main section[id]');
+
+    burgerBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+      burgerBtn.textContent = navMenu.classList.contains('open') ? '✕' : '☰';
+    });
+
+    function setActiveLink(id) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('href').substring(1);
+        setActiveLink(targetId);
+        navMenu.classList.remove('open');
+        burgerBtn.textContent = '☰';
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      let currentId = 'profile';
+      const scrollPos = window.scrollY + 120;
+
+      sections.forEach(section => {
+        if (scrollPos >= section.offsetTop) {
+          currentId = section.getAttribute('id');
+        }
+      });
+
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 20) {
+        currentId = 'contact';
+      }
+
+      setActiveLink(currentId);
+    });
+
+    function copyEmail() {
+      const email = document.getElementById('email-text').textContent.trim();
+      const status = document.getElementById('copy-status');
+
+      const showCopied = () => {
+        status.textContent = 'скопировано ✓';
+        status.style.color = '#059669';
+        setTimeout(() => {
+          status.textContent = 'нажмите, чтобы скопировать';
+          status.style.color = '';
+        }, 2000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(showCopied);
+      } else {
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showCopied();
+      }
+    }
+  </script>
+</body>
+</html>
