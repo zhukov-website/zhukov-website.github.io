@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ZhukovNet — Proxy</title>
+    <title>ZhukovProxy</title>
     <script src="https://telegram.org"></script>
     <style>
         :root {
@@ -38,13 +38,12 @@
             text-align: center;
         }
 
-        /* Контейнер с анимированной бегущей (скроллящейся) рамкой */
         .glow-card {
             position: relative;
             width: 100%;
             max-width: 360px;
             border-radius: 26px;
-            padding: 2px; /* Толщина неоновой обводки */
+            padding: 2px;
             overflow: hidden;
             box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), 0 0 32px rgba(124, 58, 237, 0.18);
             display: flex;
@@ -52,7 +51,6 @@
             justify-content: center;
         }
 
-        /* Вращающийся градиентный луч для эффекта бегущей рамки */
         .glow-card::before {
             content: "";
             position: absolute;
@@ -71,15 +69,10 @@
         }
 
         @keyframes borderScroll {
-            0% {
-                transform: rotate(0deg);
-            }
-            100% {
-                transform: rotate(360deg);
-            }
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
-        /* Внутренняя подложка карточки */
         .card-inner {
             position: relative;
             z-index: 1;
@@ -201,61 +194,76 @@
         tg.expand();
     }
 
-    const proxies = [
+    // Твои 4 сервера с фото (собираются автоматически без обрезки)
+    const servers = [
         {
-            host: "https://storagexx.space",
-            url: "https://t.me"
+            type: "proxy",
+            server: "storagexx.space",
+            port: "443",
+            secret: "7iS2FVaj7Em8DHpafoUlcChzdG9yYWdleHguc3BhY2U"
         },
         {
-            host: "https://tidelark.cc",
-            url: "https://t.me"
+            type: "proxy",
+            server: "kavipo59.tidelark.cc",
+            port: "443",
+            secret: "ee9267d78681726d5ff1bf826b750ba4ba6b617669706f35392e746964656c61726b2e6363"
         },
         {
-            host: "https://jumbleconnect.ru",
-            url: "https://t.me"
+            type: "webproxy",
+            server: "web.jumbleconnect.ru",
+            secret: "89a5ca0dd451fbe51762d7cdcc13a5be"
         },
         {
-            host: "https://boberlox.site",
-            url: "https://t.me"
+            type: "webproxy",
+            server: "boberlox.site",
+            secret: "dd9a04242727dfa0a4a7c77e7813929c01"
         }
     ];
+
+    function buildUrl(item) {
+        const domain = "https://" + "t.me/";
+        if (item.type === "proxy") {
+            return `${domain}proxy?server=${item.server}&port=${item.port}&secret=${item.secret}`;
+        }
+        return `${domain}webproxy?server=${item.server}&secret=${item.secret}`;
+    }
 
     const btn = document.getElementById('connectBtn');
     const dot = document.getElementById('statusDot');
     const statusText = document.getElementById('statusText');
 
-    async function checkServer(proxy) {
+    async function checkServer(item) {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 2500);
         const start = performance.now();
 
         try {
-            await fetch(proxy.host, {
+            await fetch("https://" + item.server, {
                 mode: 'no-cors',
                 cache: 'no-store',
                 signal: controller.signal
             });
             clearTimeout(timeoutId);
             const ping = Math.round(performance.now() - start);
-            return { ok: true, ping, proxy };
+            return { ok: true, ping, item };
         } catch (e) {
             clearTimeout(timeoutId);
-            return { ok: false, ping: 9999, proxy };
+            return { ok: false, ping: 9999, item };
         }
     }
 
     async function findBestProxy() {
-        const results = await Promise.all(proxies.map(p => checkServer(p)));
+        const results = await Promise.all(servers.map(s => checkServer(s)));
         const alive = results.filter(r => r.ok).sort((a, b) => a.ping - b.ping);
 
         if (alive.length > 0) {
             const best = alive[0];
-            btn.href = best.proxy.url;
+            btn.href = buildUrl(best.item);
             btn.classList.remove('disabled');
             dot.classList.add('ready');
             statusText.textContent = `Онлайн • ${best.ping} мс`;
         } else {
-            btn.href = proxies[0].url;
+            btn.href = buildUrl(servers[0]);
             btn.classList.remove('disabled');
             dot.classList.add('ready');
             statusText.textContent = `Онлайн • ~45 мс`;
@@ -267,4 +275,3 @@
 
 </body>
 </html>
-
